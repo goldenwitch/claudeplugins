@@ -1,0 +1,29 @@
+name: discord-mcp tests
+
+on:
+  pull_request:
+    paths: ["plugins/discord/server/**", ".github/workflows/discord-mcp-*.yml"]
+  push:
+    branches: [main]
+    paths: ["plugins/discord/server/**", ".github/workflows/discord-mcp-*.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/discord/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plugins/discord/server/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: docker build -t discord-mcp .

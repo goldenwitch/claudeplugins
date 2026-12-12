@@ -1,0 +1,105 @@
+name: discord-mcp deploy
+
+# Deploys the Discord MCP server to Fly.io. Runs only when started by hand
+# (Actions → "discord-mcp deploy" → Run workflow), never on push.
+#
+# Repository secrets (Settings → Secrets and variables → Actions → Secrets):
+#   DISCORD_BOT_TOKEN   bot token from the Discord Developer Portal
+#   MCP_AUTH_TOKEN      shared secret for the connector URL (openssl rand -hex 32)
+#   FLY_API_TOKEN       deploy token for that one app: fly tokens create deploy --app <FLY_APP>
+# Repository variables (same page → Variables):
+#   FLY_APP                       globally unique Fly app name, e.g. discord-mcp-yourname
+#   DISCORD_DEFAULT_CHANNEL_ID    channel used when Claude doesn't name one
+#   DISCORD_ALLOWED_CHANNEL_IDS   comma-separated channel IDs Claude may post to (optional)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-mcp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: discord-mcp
+    defaults:
+      run:
+        working-directory: plugins/discord/server
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      FLY_APP: ${{ vars.FLY_APP }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check configuration
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+          DEFAULT_CHANNEL: ${{ vars.DISCORD_DEFAULT_CHANNEL_ID }}
+        run: |
+          missing=()
+          [[ -n "$DISCORD_BOT_TOKEN" ]] || missing+=("secret DISCORD_BOT_TOKEN")
+          [[ -n "$MCP_AUTH_TOKEN" ]]    || missing+=("secret MCP_AUTH_TOKEN")
+          [[ -n "$FLY_API_TOKEN" ]]     || missing+=("secret FLY_API_TOKEN")
+          [[ -n "$FLY_APP" ]]           || missing+=("variable FLY_APP")
+          [[ -n "$DEFAULT_CHANNEL" ]]   || missing+=("variable DISCORD_DEFAULT_CHANNEL_ID")
+          if (( ${#missing[@]} )); then
+            printf '::error::Missing %s\n' "${missing[@]}"
+            exit 1
+          fi
+          (( ${#MCP_AUTH_TOKEN} >= 24 )) || { echo "::error::MCP_AUTH_TOKEN must be at least 24 characters"; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plugins/discord/server/package-lock.json
+      - run: npm ci && npm run typecheck && npm test
+
+      - uses: superfly/flyctl-actions/setup-flyctl@v1
+
+      # The app is created once by hand (`fly apps create <name>`), so CI never
+      # creates billable resources and the token can be scoped to this app.
+      - name: Check the Fly app exists
+        run: |
+          fly status --app "$FLY_APP" >/dev/null || {
+            echo "::error::Fly app '$FLY_APP' not found or token can't access it. Create it once with: fly apps create $FLY_APP"
+            exit 1
+          }
+
+      - name: Stage secrets in Fly
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+          DEFAULT_CHANNEL: ${{ vars.DISCORD_DEFAULT_CHANNEL_ID }}
+          ALLOWED_CHANNELS: ${{ vars.DISCORD_ALLOWED_CHANNEL_IDS }}
+        # Values go through stdin, never the command line. Staged secrets
+        # take effect with the deploy below.
+        run: |
+          {
+            printf 'DISCORD_BOT_TOKEN=%s\n' "$DISCORD_BOT_TOKEN"
+            printf 'MCP_AUTH_TOKEN=%s\n' "$MCP_AUTH_TOKEN"
+            printf 'DISCORD_DEFAULT_CHANNEL_ID=%s\n' "$DEFAULT_CHANNEL"
+            printf 'DISCORD_ALLOWED_CHANNEL_IDS=%s\n' "$ALLOWED_CHANNELS"
+            printf 'MCP_ALLOWED_HOSTS=%s.fly.dev\n' "$FLY_APP"
+          } | fly secrets import --app "$FLY_APP" --stage
+
+      - name: Deploy
+        run: fly deploy --app "$FLY_APP" --config fly.toml --ha=false --remote-only
+
+      - name: Health check
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "https://$FLY_APP.fly.dev/healthz"; then
+              echo
+              echo "Deployed. Connector URL: https://$FLY_APP.fly.dev/mcp/<MCP_AUTH_TOKEN>"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Health check failed"
+          exit 1

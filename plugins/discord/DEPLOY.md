@@ -1,10 +1,21 @@
 # Deploying
 
 Each option below gives you an HTTPS URL and keeps secrets in the host's
-secret store. Run `npm run setup` first so `server/.env` exists. Check current
+secret store. Options A2 to D deploy from your own computer and read
+`server/.env`, so run `npm run setup` first for those. Check current
 pricing before you create anything. None of these has been run for you.
 
-## Option A: Fly.io (scripted, recommended)
+## Option A: GitHub Actions to Fly.io (recommended)
+
+`.github/workflows/discord-mcp-deploy.yml` deploys from CI using GitHub
+secrets. [SETUP.md](SETUP.md) lists the secrets and variables it needs.
+Start it from Actions → **discord-mcp deploy** → Run workflow.
+
+To target another host, keep the "Check configuration" and test steps and
+replace the Fly steps. For example, `google-github-actions/deploy-cloudrun`
+can read the same GitHub secrets.
+
+## Option A2: Fly.io from your own computer
 
 Fly gives you `https://<app>.fly.dev`. The machine stops when idle and starts
 again on the next request in a few seconds.
