@@ -1,0 +1,17 @@
+{
+  "name": "goldenwitch-plugins",
+  "owner": {
+    "name": "goldenwitch"
+  },
+  "metadata": {
+    "description": "Claude plugins by goldenwitch."
+  },
+  "plugins": [
+    {
+      "name": "discord",
+      "source": "./plugins/discord",
+      "description": "Let Claude post messages to Discord channels through a bot, via a remote MCP server.",
+      "category": "communication"
+    }
+  ]
+}

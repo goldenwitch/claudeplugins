@@ -1,0 +1,7 @@
+{
+  "name": "discord",
+  "version": "0.1.0",
+  "description": "Let Claude post messages to Discord channels through a bot, via a self-hosted remote MCP server.",
+  "license": "MIT",
+  "keywords": ["discord", "mcp", "messaging", "notifications"]
+}

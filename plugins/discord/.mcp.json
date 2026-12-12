@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "discord": {
+      "type": "http",
+      "url": "${DISCORD_MCP_URL}/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DISCORD_MCP_TOKEN}"
+      }
+    }
+  }
+}
