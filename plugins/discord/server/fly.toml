@@ -1,0 +1,30 @@
+# Fly.io config. scripts/deploy-fly.sh fills in the app name; nothing here is secret.
+# Secrets (DISCORD_BOT_TOKEN, MCP_AUTH_TOKEN, channel settings) live in Fly's
+# secret store: `fly secrets import < .env` — never in this file.
+app = "discord-mcp"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Scale to zero when idle; Fly starts the machine on the next request (a few seconds).
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

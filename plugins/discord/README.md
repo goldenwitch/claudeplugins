@@ -12,14 +12,24 @@ custom connector and gets one tool:
 Claude ──HTTPS (MCP)──▶ this server ──Discord REST API──▶ #your-channel
 ```
 
+> **Start here: [SETUP.md](SETUP.md).** It's a short checklist for this
+> repo's Discord app, ending with `npm run setup`, which does most of the
+> work. [DEPLOY.md](DEPLOY.md) covers Fly.io, Render, Cloud Run and tunnels.
+> The rest of this page is reference.
+
 ## 1. Create the Discord bot
+
+For this repo's app (`1330110506975100928`), `npm run setup -- invite` prints
+the invite link and `npm run setup` finds the channel IDs for you. For a
+different app, set `DISCORD_APPLICATION_ID` before running it, or do it by hand:
 
 1. Go to <https://discord.com/developers/applications> and click **New Application**.
 2. Open **Bot**, then **Reset Token**, and copy the token. This is `DISCORD_BOT_TOKEN`.
    The bot doesn't need any privileged gateway intents.
 3. Open **OAuth2 → URL Generator**. Tick the scope `bot`, then the permissions
-   **View Channels**, **Send Messages** and **Send Messages in Threads**. Open
-   the generated URL and add the bot to your server.
+   **View Channels**, **Send Messages**, **Read Message History** (needed for
+   replies) and **Send Messages in Threads**. Open the generated URL and add
+   the bot to your server.
 4. In Discord, turn on **User Settings → Advanced → Developer Mode**. Then
    right-click the channel you want and choose **Copy Channel ID**.
 
@@ -104,6 +114,7 @@ sends the token as a bearer header.
 cd server
 npm install
 npm test        # end-to-end tests against a fake Discord API
+npm run setup   # interactive setup that writes .env
 npm run dev     # watch mode
 ```
 

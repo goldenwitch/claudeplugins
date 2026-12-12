@@ -1,0 +1,23 @@
+# Render Blueprint for the Discord MCP server (Render → New → Blueprint → pick this repo).
+# Render asks for the `sync: false` values when the blueprint is created; they are
+# stored in Render's environment settings, not in git.
+services:
+  - type: web
+    name: discord-mcp
+    runtime: docker
+    rootDir: plugins/discord/server
+    dockerfilePath: ./Dockerfile
+    plan: starter # "free" works but sleeps when idle; the first call after a nap can time out.
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: MCP_AUTH_TOKEN
+        generateValue: true
+      - key: DISCORD_DEFAULT_CHANNEL_ID
+        sync: false
+      - key: DISCORD_ALLOWED_CHANNEL_IDS
+        sync: false
+      - key: DISCORD_ALLOW_MENTIONS
+        value: "false"
