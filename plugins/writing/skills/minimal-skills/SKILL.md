@@ -1,21 +1,23 @@
 ---
 name: minimal-skills
-description: Write or cut down a skill, CLAUDE.md, AGENTS.md or agent prompt so that it holds what changes the result and no more. Use when creating or editing any of these, when one has grown long or full of rules, or before publishing one.
+description: Write or cut down a skill, CLAUDE.md, AGENTS.md or agent prompt so that each line conveys its intent as well as it can. Use when creating or editing any of these, when one has grown long or full of rules, or before publishing one.
 ---
 
 # Minimal skills
 
-An agent reading a skill is already capable. The skill is there for what it would get wrong without it, and
-each extra line takes attention from the ones that matter.
+A skill passes intent to an agent that is already capable. Make each line the best way you found to convey its
+part of that intent.
 
-1. **Say the outcome** in a sentence or two, with the reason. A reason covers cases that a rule didn't foresee.
-2. **Keep a line if you can name the mistake it prevents,** ideally one that happened. Cut what a capable agent
-   does anyway, and what the project's own files already say.
-3. **Look for one cause behind several rules.** State the cause and drop the rules.
-4. **Keep an example where the words alone would be misread.** One is usually enough.
-5. **Test the cut.** Give fresh agents the same realistic task with the long version, the short one and none.
-   If a cut made the result worse, put that line back. If the skill made no difference, delete it.
+1. **State the whole intent first,** in a sentence or two: what a good result is, and why. The agent will meet
+   cases you didn't foresee, and works those out from here.
+2. **List the intents under it,** and group what serves the same one. Each becomes one line.
+3. **Choose each line from three to five candidates.** Write different ways to convey its intent: a principle, a
+   reason, a question to ask, an example, or leaving it to the statement above. Keep the one you can argue is
+   better than the others, by what an agent would do on reading each.
+4. **Test the result.** Give fresh agents the same realistic task with the old version, the new one and none, and
+   compare what they make. Where the new one does worse, go back to the candidates.
 
-When someone corrects the result, look first for a line to change. Adding one for each correction is how skills
-grow. The description is the exception to brevity: it decides whether the skill is used, so name the situations
-plainly.
+When someone corrects a result, find the line that carries that intent and choose again. Add a line when none does.
+
+Tell the user which choices were close, with the argument for each, and which instructions you changed or
+dropped. Leave the candidates out of the skill.
