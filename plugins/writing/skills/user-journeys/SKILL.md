@@ -5,35 +5,35 @@ description: Write or revise user journeys, which say what people want to accomp
 
 # User journeys
 
-A journey says what a person is trying to get done and how they can tell they did. It leaves the solution open,
-so it still holds when the plan changes.
+A journey says what a person is trying to get done and how they can tell they did. Whoever builds it chooses how,
+so the journey still holds when the plan changes.
 
-An idea about how something works isn't a journey, even when it is the user's own. From "the machine asks the
-desk to fetch a URI", find who needs what, and write that. Tell the user where the mechanism should go instead.
+Read [wording.md](../../references/wording.md) before writing.
 
-Put them where the project keeps its designs, in its vocabulary, and in this form:
+1. **Find the person behind the idea.** Users often describe a mechanism, such as "the machine asks the desk to
+   fetch a URI". Ask who needed something at that moment, and what they were in the middle of. Write that, and tell
+   the user where the mechanism should go instead.
+2. **Write each journey in this form,** where the project keeps its designs:
 
-```markdown
-## <What the person gets done>
+   ```markdown
+   ## <What the person gets done>
 
-<The situation in the first person: where I am, what I want, what makes it hard.>
+   <The situation in the first person: where I am, what I want, what makes it hard.>
 
-*It worked when*
+   *It worked when*
 
-- <Something I could see or do.>
-```
+   - <Something I could see or do.>
+   ```
 
-Check that each outcome:
+3. **Give each outcome to someone who has just tried it.** Could they answer yes or no from what they saw, and
+   would a no be the product's fault? "I trusted what I saw" fails that. "I could tell when the picture was out of
+   date" passes.
+4. **Walk through it once,** from the first thing they do to something going wrong, and cover what matters most.
+   The obvious is easy to miss: a remote desktop needs to say that typing works. Three to five outcomes usually do,
+   and more often means that a specification is growing.
+5. **Keep to what the user has asked for now.** Something they put in a later version can return under another
+   name: "decide who can use my computer" is identity. In your message, list what they would be surprised to find
+   in the document: outcomes you inferred, and choices that are theirs.
 
-- can be tried, and answered yes or no: not "I trusted what I saw", but "I could tell when it was out of date"
-- is the person's to notice, not the system's business
-- can't fail for reasons outside the product
-
-Together they should cover the obvious, such as that typing works, and what the person learns when it fails.
-Three to five are usually enough. More often means that a specification is growing.
-
-Leave out what the user has put in a later version, including under another name: "decide who can use my
-computer" is identity. In your message, list the outcomes you inferred and the choices that are the user's.
-
-Write it by [wording.md](../../references/wording.md). Then have someone without the background read it, such as
-a fresh agent, and say what they couldn't check, had to read twice, or saw already decided.
+Then have someone without the background, such as a fresh agent, say what they couldn't check, had to read twice,
+or saw already decided.

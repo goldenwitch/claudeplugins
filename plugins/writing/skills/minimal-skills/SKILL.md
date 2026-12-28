@@ -11,9 +11,10 @@ part of that intent.
 1. **State the whole intent first,** in a sentence or two: what a good result is, and why. The agent will meet
    cases you didn't foresee, and works those out from here.
 2. **List the intents under it,** and group what serves the same one. Each becomes one line.
-3. **Choose each line from three to five candidates.** Write different ways to convey its intent: a principle, a
-   reason, a question to ask, an example, or leaving it to the statement above. Keep the one you can argue is
-   better than the others, by what an agent would do on reading each.
+3. **Choose each line from three to five candidates.** Write them all before you judge any, because your own first
+   version looks right until others stand beside it. Make them differ in kind: a principle, a reason, a question
+   to ask, an example, or leaving it to the statement above. Then keep the one you can argue is better than the
+   others, by what an agent would do on reading each.
 4. **Test the result.** Give fresh agents the same realistic task with the old version, the new one and none, and
    compare what they make. Where the new one does worse, go back to the candidates.
 
