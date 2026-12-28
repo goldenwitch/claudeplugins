@@ -12,6 +12,12 @@
       "source": "./plugins/discord",
       "description": "Let Claude post messages to Discord channels through a bot, via a remote MCP server.",
       "category": "communication"
+    },
+    {
+      "name": "writing",
+      "source": "./plugins/writing",
+      "description": "Write user journeys and technical specifications plainly, and keep skills small.",
+      "category": "productivity"
     }
   ]
 }
