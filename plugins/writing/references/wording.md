@@ -14,6 +14,10 @@ Ask of each sentence:
   program.
 - **How could it?** Check each promise against what the system does today.
 - **Could someone who wasn't here say it back in their own words?** Short sentences can still need decoding.
+- **What does it tell the reader that they didn't know?** A sentence about the document, or one that repeats what
+  was just said, tells them nothing: "I needed a device" and then "the device worked".
+- **Is it settled?** Nobody can build from an open item, in a proposal or anywhere else. Ask the user, and write
+  what they decide.
 - **Will it still be so next year?** Anything worth writing down in the repository is evergreen. Proposals are the
   one exception, since they describe a change to come. The rest, such as status, history and plans, belongs in the
   pull request.
