@@ -14,6 +14,8 @@ Ask of each sentence:
   program.
 - **How could it?** Check each promise against what the system does today.
 - **Could someone who wasn't here say it back in their own words?** Short sentences can still need decoding.
-- **Will it still be so next year?** Status, history and plans belong in the pull request.
+- **Will it still be so next year?** Anything worth writing down in the repository is evergreen. Proposals are the
+  one exception, since they describe a change to come. The rest, such as status, history and plans, belongs in the
+  pull request.
 
 Use the project's vocabulary, with one meaning for each word.

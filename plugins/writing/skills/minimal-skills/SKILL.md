@@ -8,6 +8,8 @@ description: Write or cut down a skill, CLAUDE.md, AGENTS.md or agent prompt so 
 A skill passes intent to an agent that is already capable. Make each line the best way you found to convey its
 part of that intent.
 
+Read [wording.md](../../references/wording.md) before writing.
+
 1. **State the whole intent first,** in a sentence or two: what a good result is, and why. The agent will meet
    cases you didn't foresee, and works those out from here.
 2. **List the intents under it,** and group what serves the same one. Each becomes one line.
