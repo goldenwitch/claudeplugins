@@ -16,7 +16,7 @@
     {
       "name": "writing",
       "source": "./plugins/writing",
-      "description": "Write user journeys and technical specifications plainly, and keep skills small.",
+      "description": "Write user journeys and technical specifications plainly, edit documents together, and keep skills small.",
       "category": "productivity"
     }
   ]
