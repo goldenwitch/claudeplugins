@@ -5,12 +5,14 @@ A marketplace of Claude plugins.
 | Plugin | Description |
 | --- | --- |
 | [discord](plugins/discord) | Lets Claude post messages to Discord through a bot. It's a self-hosted remote MCP server that you can add as a custom connector. |
+| [writing](plugins/writing) | Three skills: write user journeys, write technical specifications, and keep skills small. |
 
 ## Install in Claude Code
 
 ```bash
 claude plugin marketplace add goldenwitch/claudeplugins
 claude plugin install discord@goldenwitch-plugins
+claude plugin install writing@goldenwitch-plugins
 ```
 
-Each plugin's README covers its setup.
+The discord plugin's README covers its setup. The writing plugin needs none.
