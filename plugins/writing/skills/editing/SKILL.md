@@ -14,6 +14,7 @@ Read [wording.md](../../references/wording.md) before editing.
    the README and the vocabulary, and the help text, contracts and code comments they describe.
 2. **List what is said in more than one place.** Look for the same fact, since the words usually differ: "the page says
    why the stick wasn't made" repeats a rule elsewhere that the page explains every failure.
+   List too each thing that goes by two words, and each word that means two things.
 3. **Choose one home for each.** Prefer what is enforced or generated, such as a contract or help text, then the page a
    reader would open to find it. A vocabulary is the home of what a word means, and says it in full. How the thing
    behaves has its home on its own page.
