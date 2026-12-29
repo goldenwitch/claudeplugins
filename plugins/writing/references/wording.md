@@ -25,4 +25,18 @@ Ask of each sentence:
   one exception, since they describe a change to come. The rest, such as status, history and plans, belongs in the
   pull request.
 
-Use the project's vocabulary, with one meaning for each word.
+## Vocabulary
+
+People who take a word differently build different things, so a project canonizes each word it uses in a sense of its
+own. The word gets one entry in the `vocabulary.md` beside the project's designs, in bold, which says in full what it
+means there:
+
+```markdown
+- **Stick**: a USB drive the writer writes. It starts the machine into rescue.
+```
+
+- Add the entry when you first need the word, and the file with it if there is none. A word in its everyday sense
+  needs no entry.
+- Call the thing by that word everywhere, in contracts and code too. Where a thing goes by two words, or a word means
+  two things, choose, and change every use.
+- Link to the entry where a reader first needs it. If another project's vocabulary has the word, link to that one.
