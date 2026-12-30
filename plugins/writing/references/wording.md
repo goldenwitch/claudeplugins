@@ -7,15 +7,19 @@ delete the sentence.
 
 Ask of each sentence:
 
-- **What is it?** Say that. A limit is said so too, by what there is: "it doesn't offer a folder from Windows" became
-  "the computer that offers a folder runs Linux". The things it isn't have no end, so a list of them, such as "What it
-  does not do", leaves the reader guessing about the rest. Keep *not* for what the reader would get wrong, in the
-  sentence where they would, as in "the remote computer has no internet connection".
+- **What is it?** Say what the thing is. State a limit as what is, too: "it doesn't offer a folder from Windows" became
+  "the computer that offers a folder runs Linux". What a thing isn't has no end, so a list such as "What it does not do"
+  leaves the reader guessing about everything that isn't on the list. Use a negative for what the reader would otherwise
+  get wrong, at the point where they would get it wrong, as in "the remote computer has no internet connection".
 - **What happens, and when?** Absolutes and selling words assert without saying. "Rescue writes only what the
   operator confirmed" becomes "The operator confirms what is written before rescue writes it". An absolute can
   stay where it is the exact rule and something enforces it.
 - **Who does it, and to which thing?** Name them. "The network went away" could be a pulled cable or a closed
   program.
+- **What else could it mean?** You know what you meant, so look for the reading that you didn't: "replace a secret that
+  you find" could mean to take the secret out of the file, or to have it revoked. Reword until one reading is left. A word
+  that stands for another, such as *it*, *that* or *the other*, has a second reading where a second thing before it fits:
+  repeat the name there, and keep the word where only one thing fits.
 - **How could it?** Check each promise against what the system does today.
 - **Could someone who wasn't here say it back in their own words?** Short sentences can still need decoding.
 - **What does it tell the reader that they didn't know?** A sentence about the document, or one that repeats what
