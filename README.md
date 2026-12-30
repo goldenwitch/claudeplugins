@@ -5,7 +5,7 @@ A marketplace of Claude plugins.
 | Plugin | Description |
 | --- | --- |
 | [discord](plugins/discord) | Lets Claude post messages to Discord through a bot. It's a self-hosted remote MCP server that you can add as a custom connector. |
-| [writing](plugins/writing) | Four skills: write user journeys, write technical specifications, edit documents together, and keep skills small. |
+| [writing](plugins/writing) | A skill for writing texts that people and agents can rely on, such as READMEs, user journeys, specifications and skills. |
 
 ## Install in Claude Code
 
