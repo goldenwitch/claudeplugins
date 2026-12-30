@@ -24,8 +24,8 @@ whole line.
   becomes of the history.
 - **It is the owner's to give:** what is in it is theirs or marked with whose it is, its licence is complete and names it, and
   the licences of its dependencies allow that one.
-- **It harms no one who takes it at its word:** the README says what it doesn't do and what harm it can do, and it has no known
-  weakness that someone could use against them, which its code would show.
+- **It harms no one who takes it at its word:** the README says what harm it can do, and it has no known weakness that
+  someone could use against them, which its code would show.
 - **A stranger's code gets nothing:** none that they send runs with secrets, with write access, or on the owner's own computer.
 - **A stranger understands it:** someone who knows nothing of it, such as a fresh agent that isn't told what you think, opens it,
   does what the README says, and can say what it is for. Every link opens for them.
