@@ -1,0 +1,6 @@
+{
+  "name": "publishing",
+  "version": "0.1.0",
+  "description": "A skill for making a repository public: what has to hold first, since it can't be taken back, and what can follow.",
+  "keywords": ["open-source", "github", "publishing", "security"]
+}

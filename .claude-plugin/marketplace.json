@@ -18,6 +18,12 @@
       "source": "./plugins/writing",
       "description": "Write user journeys and technical specifications plainly, edit documents together, and keep skills small.",
       "category": "productivity"
+    },
+    {
+      "name": "publishing",
+      "source": "./plugins/publishing",
+      "description": "Hold a repository to a short rubric before and after it is made public.",
+      "category": "development"
     }
   ]
 }
