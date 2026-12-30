@@ -13,23 +13,25 @@ Whatever doesn't serve that comes out.
 1. **Start from the reader.** Who are they, and what should they know or do afterwards? A sentence that changes
    neither, such as one about the document itself, tells them nothing.
 2. **Say what is.** Name who does what, and when. "Rescue writes only what the operator confirmed" became "the
-   operator confirms what is written before rescue writes it". The prose says what a thing does, and one support table
-   says what it works with, such as systems, versions and formats. That table is also the answer to someone who asks
-   what the thing can't do: what a thing isn't has no end, and a limit in a sentence of its own is a negative in
-   disguise. Use a negative only where the reader would otherwise assume the opposite.
-3. **Leave one reading.** You know what you meant, so look for the reading that you didn't: "replace a secret that you
+   operator confirms what is written before rescue writes it". What a thing isn't has no end, so use a negative only
+   where the reader would otherwise assume the opposite.
+3. **Show the structure.** What works with what, such as systems, versions and formats, is a support table, which also
+   answers someone who asks what the thing can't do. What a thing goes through is a state diagram: each state, what
+   leads from it to the next, and where it ends, by the names that the code has. The prose says what the two don't
+   show, such as what to do in a state, and repeats neither.
+4. **Leave one reading.** You know what you meant, so look for the reading that you didn't: "replace a secret that you
    find" could mean to take the secret out of the file, or to have it revoked. Where *it*, *that* or *the other* fits
    two things, repeat the name.
-4. **Make it true, and so that it stays true.** Check each claim against what the system does, those that were there
+5. **Make it true, and so that it stays true.** Check each claim against what the system does, those that were there
    before you too, and tell the user which ones you corrected or couldn't check. Status, history and plans belong in
    the pull request. Only a proposal describes a change to come, and says that it is one.
-5. **Settle it before you write it.** Nobody can act on an open item. Bring the user the choices that they would be
+6. **Settle it before you write it.** Nobody can act on an open item. Bring the user the choices that they would be
    surprised to find later, with what you'd do and what it costs.
-6. **Say each thing once,** in the text that owns it, and link there from elsewhere. Read the texts around yours
+7. **Say each thing once,** in the text that owns it, and link there from elsewhere. Read the texts around yours
    first, and put each part of something new where its kind is kept. What is enforced or generated, such as a contract
    or a help text, is the better home. Where two copies disagree, find out which is true. Call one thing by one word,
    and give a word with a sense of its own an entry in the project's `vocabulary.md`.
-7. **Try it on someone fresh,** such as an agent that isn't told what you think. Have them use the text for what it is
+8. **Try it on someone fresh,** such as an agent that isn't told what you think. Have them use the text for what it is
    for, and say where they had to guess. Fix the cause, which is often a sentence to delete.
 
 ## A guide or a README
