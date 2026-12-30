@@ -13,10 +13,10 @@ Whatever doesn't serve that comes out.
 1. **Start from the reader.** Who are they, and what should they know or do afterwards? A sentence that changes
    neither, such as one about the document itself, tells them nothing.
 2. **Say what is.** Name who does what, and when. "Rescue writes only what the operator confirmed" became "the
-   operator confirms what is written before rescue writes it". A limit is said by what there is too: "it can't show
-   Windows" became "the computer that you see runs Linux". When someone asks for what a thing can't do, that is how to
-   answer, in the place where the reader needs each limit, and with no section or list of what is missing: what a
-   thing isn't has no end. Use a negative only where the reader would otherwise assume the opposite.
+   operator confirms what is written before rescue writes it". The prose says what a thing does, and one support table
+   says what it works with, such as systems, versions and formats. That table is also the answer to someone who asks
+   what the thing can't do: what a thing isn't has no end, and a limit in a sentence of its own is a negative in
+   disguise. Use a negative only where the reader would otherwise assume the opposite.
 3. **Leave one reading.** You know what you meant, so look for the reading that you didn't: "replace a secret that you
    find" could mean to take the secret out of the file, or to have it revoked. Where *it*, *that* or *the other* fits
    two things, repeat the name.
