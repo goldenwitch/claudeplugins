@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Answers the questions of SKILL.md that a program can, for a clone whose default branch is checked out.
+# Answers what a program can of SKILL.md, for a clone whose default branch is checked out.
 # Each is yes, NO, or ? where it couldn't tell. Exits with 1 after a NO, or else with 3 after a ?.
 # Usage: check.sh <folder of a clone> <owner/name>     Needs git and gh.
 set -uo pipefail
@@ -30,24 +30,24 @@ closed=
 for link in $(git grep -iohE "github(usercontent)?\.com[/:]$owner/[A-Za-z0-9._-]+" | sed -E 's/.*com[/:]//I; s/\.git$//I; s/\.$//' | sort -fu); do
     [[ ${link,,} == "${repo,,}" || $(api "repos/$link" .visibility) == public ]] || closed+=" $link"
 done
-if [[ -z $closed ]]; then say yes "4 every repository of the owner's that its files link to is public"; else say NO "4 its files link to what isn't public, or isn't there:$closed"; fi
-yes "6 it has a LICENSE" test -s LICENSE
+if [[ -z $closed ]]; then say yes "every repository of the owner's that its files link to is public"; else say NO "its files link to what isn't public, or isn't there:$closed"; fi
+yes "it has a LICENSE" test -s LICENSE
 if grep -qs 'Business Source License' LICENSE; then
-    yes "6 LICENSE names this repository" grep -qF "github.com/$repo)" LICENSE
-    yes "6 NOTICE and COMMERCIAL-TERMS.md are there" test -s NOTICE -a -s COMMERCIAL-TERMS.md
-    if [[ -f ci/spdx.sh ]]; then yes "6 ci/spdx.sh passes" bash ci/spdx.sh; else say '?' "6 each source file has its identifier: there is no ci/spdx.sh"; fi
+    yes "LICENSE names this repository" grep -qF "github.com/$repo)" LICENSE
+    yes "NOTICE and COMMERCIAL-TERMS.md are there" test -s NOTICE -a -s COMMERCIAL-TERMS.md
+    if [[ -f ci/spdx.sh ]]; then yes "ci/spdx.sh passes" bash ci/spdx.sh; else say '?' "each source file has its identifier: there is no ci/spdx.sh"; fi
 fi
-set_to "8 every check on the newest commit of $main passed" "repos/$repo/commits/$tip/check-runs?per_page=100" \
+set_to "every check on the newest commit of $main passed" "repos/$repo/commits/$tip/check-runs?per_page=100" \
     '.total_count > 0 and .total_count <= 100 and all(.check_runs[]; .conclusion == "success" or .conclusion == "skipped" or .conclusion == "neutral")'
 if [[ -d .github/workflows ]]; then
-    for word in pull_request_target workflow_run self-hosted; do yes "9 no workflow has $word" without "$word"; done
+    for word in pull_request_target workflow_run self-hosted; do yes "no workflow has $word" without "$word"; done
 fi
 
 echo "Soon after"
-yes "12 the README links to where a weakness is reported privately" grep -qiF "github.com/$repo/security/advisories/new" README.md
-set_to "12 private reporting is on" "repos/$repo/private-vulnerability-reporting" .enabled
-set_to "13 it has a description" "repos/$repo" '(.description // "") != ""'
-set_to "14 its newest release is marked as a prerelease" "repos/$repo/releases?per_page=1" '.[0].prerelease // false'
+yes "the README links to where a weakness is reported privately" grep -qiF "github.com/$repo/security/advisories/new" README.md
+set_to "private reporting is on" "repos/$repo/private-vulnerability-reporting" .enabled
+set_to "it has a description" "repos/$repo" '(.description // "") != ""'
+set_to "its newest release is marked as a prerelease" "repos/$repo/releases?per_page=1" '.[0].prerelease // false'
 # Rules are in rulesets, or in the older branch protection, which answers 404 where there is none.
 rules=$(api "repos/$repo/rules/branches/$main" '.[].type'); read=$?
 old=$(gh api "repos/$repo/branches/$main/protection" --jq '
@@ -57,8 +57,8 @@ old=$(gh api "repos/$repo/branches/$main/protection" --jq '
     (select(.required_status_checks) | "required_status_checks")' 2>&1) || { [[ $old == *"not protected"* ]] || read=1; old=; }
 for rule in "deletion:refuses to be deleted" "non_fast_forward:refuses force pushes" \
     "pull_request:takes changes by pull request" "required_status_checks:takes them once checks have passed"; do
-    if grep -qx "${rule%%:*}" <<<"$rules"$'\n'"$old"; then say yes "15 $main ${rule#*:}"
-    elif ((read)); then say '?' "15 $main ${rule#*:}"; else say NO "15 $main ${rule#*:}"; fi
+    if grep -qx "${rule%%:*}" <<<"$rules"$'\n'"$old"; then say yes "$main ${rule#*:}"
+    elif ((read)); then say '?' "$main ${rule#*:}"; else say NO "$main ${rule#*:}"; fi
 done
-set_to "16 only collaborators can open a pull request" "repos/$repo" '.pull_request_creation_policy == "collaborators_only"'
+set_to "only collaborators can open a pull request" "repos/$repo" '.pull_request_creation_policy == "collaborators_only"'
 if ((no)); then exit 1; elif ((unknown)); then exit 3; fi
