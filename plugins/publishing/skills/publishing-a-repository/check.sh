@@ -25,7 +25,7 @@ if [[ $(git rev-parse HEAD) != "$tip" ]]; then
     echo "This is $(git rev-parse --short HEAD), and not the newest commit of $main, ${tip::7}: what is said of files is of this one."
 fi
 
-echo "Before it is public"
+echo "Before the repository is public"
 closed= unread=
 for link in $(git grep -iohE "github(usercontent)?\.com[/:]$owner/[A-Za-z0-9._-]+" | sed -E 's/.*com[/:]//I; s/\.git$//I; s/\.$//' | sort -fu); do
     [[ ${link,,} != "${repo,,}" ]] || continue
@@ -34,11 +34,11 @@ for link in $(git grep -iohE "github(usercontent)?\.com[/:]$owner/[A-Za-z0-9._-]
     elif [[ $seen == *"HTTP 404"* ]]; then closed+=" $link"
     else unread+=" $link"; fi
 done
-what="every repository of the owner's that its files link to is public"
+what="every repository of the owner's that the files link to is public"
 if [[ -n $closed ]]; then say NO "$what, but not:$closed"
 elif [[ -n $unread ]]; then say '?' "$what; couldn't read:$unread"
 else say yes "$what"; fi
-yes "it has a LICENSE" test -s LICENSE
+yes "the repository has a LICENSE" test -s LICENSE
 if grep -qs 'Business Source License' LICENSE; then
     yes "LICENSE names this repository" grep -qF "github.com/$repo)" LICENSE
     yes "NOTICE and COMMERCIAL-TERMS.md are there" test -s NOTICE -a -s COMMERCIAL-TERMS.md
@@ -53,9 +53,9 @@ fi
 echo "Soon after"
 yes "the README links to where a weakness is reported privately" grep -qiF "github.com/$repo/security/advisories/new" README.md
 set_to "private reporting is on" "repos/$repo/private-vulnerability-reporting" .enabled
-set_to "it has a description" "repos/$repo" '(.description // "") != ""'
-if [[ $(api "repos/$repo/releases?per_page=1" length) == 0 ]]; then say NO "it has a release"; else
-    set_to "its newest release is marked as a prerelease" "repos/$repo/releases?per_page=1" '.[0].prerelease'
+set_to "the repository has a description" "repos/$repo" '(.description // "") != ""'
+if [[ $(api "repos/$repo/releases?per_page=1" length) == 0 ]]; then say NO "the repository has a release"; else
+    set_to "the newest release is marked as a prerelease" "repos/$repo/releases?per_page=1" '.[0].prerelease'
 fi
 # Rules are in rulesets, or in the older branch protection, which answers 404 where there is none.
 rules=$(api "repos/$repo/rules/branches/$main" '.[].type'); read=$?
@@ -65,7 +65,7 @@ old=$(gh api "repos/$repo/branches/$main/protection" --jq '
     (select(.required_pull_request_reviews) | "pull_request"),
     (select(.required_status_checks) | "required_status_checks")' 2>&1) || { [[ $old == *"not protected"* ]] || read=1; old=; }
 for rule in "deletion:refuses to be deleted" "non_fast_forward:refuses force pushes" \
-    "pull_request:takes changes by pull request" "required_status_checks:takes them once checks have passed"; do
+    "pull_request:takes changes by pull request" "required_status_checks:takes changes only once checks have passed"; do
     if grep -qx "${rule%%:*}" <<<"$rules"$'\n'"$old"; then say yes "$main ${rule#*:}"
     elif ((read)); then say '?' "$main ${rule#*:}"; else say NO "$main ${rule#*:}"; fi
 done
