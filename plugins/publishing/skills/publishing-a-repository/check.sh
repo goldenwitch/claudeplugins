@@ -26,11 +26,18 @@ if [[ $(git rev-parse HEAD) != "$tip" ]]; then
 fi
 
 echo "Before it is public"
-closed=
+closed= unread=
 for link in $(git grep -iohE "github(usercontent)?\.com[/:]$owner/[A-Za-z0-9._-]+" | sed -E 's/.*com[/:]//I; s/\.git$//I; s/\.$//' | sort -fu); do
-    [[ ${link,,} == "${repo,,}" || $(api "repos/$link" .visibility) == public ]] || closed+=" $link"
+    [[ ${link,,} != "${repo,,}" ]] || continue
+    if seen=$(gh api "repos/$link" --jq .visibility 2>&1); then
+        [[ $seen == public ]] || closed+=" $link"
+    elif [[ $seen == *"HTTP 404"* ]]; then closed+=" $link"
+    else unread+=" $link"; fi
 done
-if [[ -z $closed ]]; then say yes "every repository of the owner's that its files link to is public"; else say NO "its files link to what isn't public, or isn't there:$closed"; fi
+what="every repository of the owner's that its files link to is public"
+if [[ -n $closed ]]; then say NO "$what, but not:$closed"
+elif [[ -n $unread ]]; then say '?' "$what; couldn't read:$unread"
+else say yes "$what"; fi
 yes "it has a LICENSE" test -s LICENSE
 if grep -qs 'Business Source License' LICENSE; then
     yes "LICENSE names this repository" grep -qF "github.com/$repo)" LICENSE
@@ -47,7 +54,9 @@ echo "Soon after"
 yes "the README links to where a weakness is reported privately" grep -qiF "github.com/$repo/security/advisories/new" README.md
 set_to "private reporting is on" "repos/$repo/private-vulnerability-reporting" .enabled
 set_to "it has a description" "repos/$repo" '(.description // "") != ""'
-set_to "its newest release is marked as a prerelease" "repos/$repo/releases?per_page=1" '.[0].prerelease // false'
+if [[ $(api "repos/$repo/releases?per_page=1" length) == 0 ]]; then say NO "it has a release"; else
+    set_to "its newest release is marked as a prerelease" "repos/$repo/releases?per_page=1" '.[0].prerelease'
+fi
 # Rules are in rulesets, or in the older branch protection, which answers 404 where there is none.
 rules=$(api "repos/$repo/rules/branches/$main" '.[].type'); read=$?
 old=$(gh api "repos/$repo/branches/$main/protection" --jq '
