@@ -7,9 +7,10 @@ delete the sentence.
 
 Ask of each sentence:
 
-- **What is it?** Say that. The things it isn't have no end, so ruling some out leaves the reader guessing: a page
-  called "Beyond the stick" became "Drivers and files". Say *not* where the reader would otherwise assume the
-  opposite, as in "the remote computer has no internet connection".
+- **What is it?** Say that. A limit is said so too, by what there is: "it doesn't offer a folder from Windows" became
+  "the computer that offers a folder runs Linux". The things it isn't have no end, so a list of them, such as "What it
+  does not do", leaves the reader guessing about the rest. Keep *not* for what the reader would get wrong, in the
+  sentence where they would, as in "the remote computer has no internet connection".
 - **What happens, and when?** Absolutes and selling words assert without saying. "Rescue writes only what the
   operator confirmed" becomes "The operator confirms what is written before rescue writes it". An absolute can
   stay where it is the exact rule and something enforces it.
