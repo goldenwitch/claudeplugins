@@ -19,4 +19,5 @@ claude plugin install publishing@goldenwitch-plugins
 claude plugin install hygiene@goldenwitch-plugins
 ```
 
-The discord plugin's README covers its setup. The others need none.
+The discord plugin's README covers its setup. The publishing plugin uses bash 4, `git`, and `gh` that is signed in. The others
+need nothing.
