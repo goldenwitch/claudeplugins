@@ -9,25 +9,23 @@ Feature work leaves more behind than the program needs, and some of what is writ
 someone new to the code finds one place for each thing and can believe what they read there, and the program does
 what it did before.
 
-What is deleted needs no test, no new home and no documentation, and the tests have to be worth trusting before they
-vouch for a move, so the order matters.
+Delete first, then see to the tests, then move code, then the texts. What is gone needs no test, no new home and no
+page, and a move is only as safe as the tests.
 
-1. **Delete what nothing needs:** code that only its tests call, a case that can no longer happen, an option that
-   always has one value, a second way to do the same thing, support for versions that no one runs. Configuration,
-   scripts, contracts and other repositories can need it too. Ask where you can't see whether they do.
-2. **See each test fail.** Reading a test doesn't show that it can. In the code, make the mistake that the test is
-   for. One that still passes may compare the code with itself, test a stand-in, assert what the compiler
-   guarantees, or pass for another reason than the one in its name. Its expectation has to come from somewhere else,
-   such as the spec or a worked example. Begin with the tests for what would hurt most. Where a test sleeps, have it
-   wait for the event instead.
-3. **Split files where unrelated changes meet,** which the history shows. Divide them by what changes together,
-   whatever size that gives, and change nothing else in that step.
-4. **Make what is written true.** Check each claim in the docs, specs, help texts and comments against what the code
-   does. Of the commands in them, run only those that build, test or read. Where the two disagree, either can be
-   wrong: a design can describe what is yet to be built, and the code can have a bug, which you report. Delete what
-   repeats the code. Status and plans belong in changelogs, records of decisions and proposals, and not in the pages
-   that are meant to last.
-5. **Chart what goes through states.** People build from a diagram whether or not it is called a specification, so
-   each state and each way between two has to be one that the code has, with its cause and who brings it about, and
-   none may be missing. Have someone who didn't draw it, such as a fresh agent, find each in the code and say what
-   they could take wrongly.
+- **A test that reads well can still be unable to fail.** In the code, make the mistake that the test is for, and
+  watch. Some pass for another reason than the one in their name.
+- **A mistake that no test notices can mean that the code isn't needed.** Try to delete that code before you write a
+  test for it.
+- **Look for a second way to do what a library or another part does already.** Taking the one there is can remove
+  more than any search for dead code.
+- **A test that hangs or fails only under load has often found a real fault.** On a paused clock, a timeout says
+  that everything waits for something that won't come. Find what that is before you change the test or its clock.
+- **To find what goes wrong at an exact moment, stop the operation after each single step,** and check what must
+  hold after every one.
+- **Split a file where unrelated changes meet in its history,** and not by its length.
+- **Where a text and the code disagree, the code can be the one that is wrong,** and a design can be ahead of it.
+  Say which, rather than making them agree.
+- **Commands in the docs can deploy or delete.** Run those that build, test or read.
+- **A state diagram is taken as the specification,** whatever the page says of it. Have someone who didn't draw it
+  find each state and arrow in the code, with its cause and who brings it about, and look for those that are
+  missing: failure, refusal, a restart, a lost connection. Expect to correct most of them.
