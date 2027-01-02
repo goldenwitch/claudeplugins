@@ -1,6 +1,6 @@
 {
   "name": "writing",
-  "version": "0.1.0",
-  "description": "Skills for writing user journeys and technical specifications plainly, editing documents together, and keeping skills small.",
+  "version": "0.2.0",
+  "description": "One skill for texts that people and agents rely on: READMEs, guides, user journeys, specifications and agent instructions.",
   "keywords": ["writing", "design", "user-journeys", "specification", "skills"]
 }

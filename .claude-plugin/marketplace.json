@@ -16,8 +16,20 @@
     {
       "name": "writing",
       "source": "./plugins/writing",
-      "description": "Write user journeys and technical specifications plainly, edit documents together, and keep skills small.",
+      "description": "Write texts that people and agents can rely on, such as READMEs, user journeys, specifications and skills.",
       "category": "productivity"
+    },
+    {
+      "name": "publishing",
+      "source": "./plugins/publishing",
+      "description": "Hold a repository to a short rubric before and after it is made public.",
+      "category": "development"
+    },
+    {
+      "name": "hygiene",
+      "source": "./plugins/hygiene",
+      "description": "Clean up a codebase after feature work, without changing what it does.",
+      "category": "development"
     }
   ]
 }
