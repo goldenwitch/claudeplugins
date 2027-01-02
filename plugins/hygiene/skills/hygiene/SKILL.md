@@ -1,6 +1,6 @@
 ---
 name: hygiene
-description: Clean up a codebase without changing what it does, by deleting code that nothing needs, fixing or deleting tests that can't fail, splitting files that hold several things, and making docs, specs and comments true. Use when asked for a hygiene, cleanup, health or tech-debt pass, when a stretch of feature work has ended, or before several people or agents start work in the same code.
+description: Clean up a codebase without changing what it does, by deleting code that nothing needs, fixing or deleting tests that can't fail, splitting files that hold several things, and making docs, specs, diagrams and comments true. Use when asked for a hygiene, cleanup, health or tech-debt pass, when a stretch of feature work has ended, or before several people or agents start work in the same code.
 ---
 
 # Hygiene
@@ -16,19 +16,23 @@ trusting before they vouch for a move.
    that always has one value, a second way to do the same thing, and support for versions that no one runs. Before
    deleting, look for who would miss it, in configuration, scripts, contracts and the repositories that depend on this
    one too. The history may say why something odd is there.
-2. **See each test fail.** Name the mistake that a test is for, make that mistake in the code, and run the test. One
-   that still passes may compare the code with itself, test a stand-in, or assert what the compiler guarantees. Give
-   it an expectation that comes from somewhere else, such as the spec or a worked example, or delete it. A test that
-   sleeps waits for the event instead.
+2. **See each test fail.** Reading a test doesn't show that it can. Name the mistake that it is for, make that mistake
+   in the code, and run it. One that still passes may compare the code with itself, test a stand-in, assert what the
+   compiler guarantees, or pass for another reason than the one in its name. Give it an expectation that comes from
+   somewhere else, such as the spec or a worked example, or delete it. Begin with the tests for what would hurt most,
+   and say how far you got. Where a test sleeps, have it wait for the event instead.
 3. **Split files where unrelated changes meet.** The history shows which those are. Divide them by what changes
-   together, whatever size that gives, and only move code in that change, so that a reviewer can check that nothing
-   else happened.
+   together, whatever size that gives. That change moves code and does only what the move needs, such as visibility,
+   so that a reviewer can check that nothing else happened.
 4. **Make what is written true.** Check each claim in the docs, specs, help texts and comments against what the code
    does, and run the commands that they give. Where the two disagree, either can be wrong. Delete what repeats the
-   code, and what tells of the past or of work to come. If you have the `writing` plugin, write by
-   it.
+   code, and what tells of the past or of work to come. If you have the `writing` plugin, write by it.
+5. **Chart what goes through states,** with a state diagram beside the text, and check the diagrams that are there.
+   People build from a diagram whether or not it is called a specification, so each state and each way between two
+   has to be one that the code has, with its cause and who brings it about, and none may be missing. Have someone who
+   didn't draw it, such as a fresh agent, find each in the code and say what they could take wrongly.
 
-Give each kind of change a pull request of its own. A bug that you find is the user's to weigh, so report it and keep
-its fix out of the pass.
+Keep each kind of change to a pull request of its own, or to a commit where there is to be one pull request. A bug
+that you find, or something that no test checks, is the user's to weigh: report it, and keep it out of the pass.
 
-At the end, tell the user what went, what you left although it looked wrong and why, and the bugs you found.
+At the end, tell the user what went, what you left although it looked wrong and why, and what you found.
