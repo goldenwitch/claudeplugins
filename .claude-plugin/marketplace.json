@@ -24,6 +24,12 @@
       "source": "./plugins/publishing",
       "description": "Hold a repository to a short rubric before and after it is made public.",
       "category": "development"
+    },
+    {
+      "name": "hygiene",
+      "source": "./plugins/hygiene",
+      "description": "Clean up a codebase after feature work, without changing what it does.",
+      "category": "development"
     }
   ]
 }

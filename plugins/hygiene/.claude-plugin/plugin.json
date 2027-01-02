@@ -1,0 +1,6 @@
+{
+  "name": "hygiene",
+  "version": "0.1.0",
+  "description": "A skill for cleaning up a codebase after feature work, without changing what it does.",
+  "keywords": ["cleanup", "refactoring", "dead-code", "documentation", "tests"]
+}
