@@ -77,9 +77,12 @@ SHOULD and MAY for requirements, and give a reason where it isn't obvious.
 
 ## Instructions for an agent
 
-The reader is capable. Say what a good result is and why, and let the specifics be theirs. Find out what agents got
-wrong, from the user or the history, and keep a specific for that: name the tempting move, what forbids it, and what
-to do in its place. A rule is as narrow as the mistake that it prevents, and agrees with the project's own
-specifications. Give each intent one line, chosen from several that differ in kind, and when you edit, come out
-shorter than you began. Tell the user what you took out, and what an agent no longer sees. When someone corrects a
-result, find the line that carries that intent, and choose again, or add a line where none does.
+A more capable agent should do better by the same words. So be exact about what a good result is and why, and leave
+how to get there to whoever reads it. What is worth a line is what worked, or went wrong, and wasn't obvious: get
+that from the user and the history. Say it as what was found, with its reason, so that the agent can judge where it
+applies and find a better way.
+
+Give a rule only where a mistake can't be put right, as narrow as that mistake, and in agreement with the project's
+own specifications. When you edit, come out shorter than you began, and tell the user what an agent no longer sees.
+When someone corrects a result, find the line that carries that intent, and choose again, or add a line where none
+does.
