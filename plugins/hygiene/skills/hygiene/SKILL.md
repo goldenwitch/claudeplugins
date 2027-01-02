@@ -9,34 +9,25 @@ Feature work leaves more behind than the program needs, and some of what is writ
 someone new to the code finds one place for each thing and can believe what they read there, and the program does
 what it did before.
 
-Run the whole test suite before you begin and after each step. Take the steps in order: what is deleted needs no
-test, no new home and no documentation, and the tests have to be worth trusting before they vouch for a move.
+What is deleted needs no test, no new home and no documentation, and the tests have to be worth trusting before they
+vouch for a move, so the order matters.
 
-1. **Delete what nothing needs.** Look for code that only its tests call, a case that can no longer happen, an
-   option that always has one value, a second way to do the same thing, and support for versions that no one runs.
-   Before deleting, look for who would miss it, in configuration, scripts, contracts and the repositories that
-   depend on this one too. Ask the user where others could use it and you can't see whether they do. The history may
-   say why something odd is there.
-2. **See each test fail.** Reading a test doesn't show that it can. Name the mistake that it is for, make that
-   mistake in the code, run the test, and put the code back. One that still passes may compare the code with itself,
-   test a stand-in, assert what the compiler guarantees, or pass for another reason than the one in its name. Give
-   it an expectation that comes from somewhere else, such as the spec or a worked example, or delete it. Begin with
-   the tests for what would hurt most, and say how far you got. Where a test sleeps, have it wait for the event
-   instead.
-3. **Split files where unrelated changes meet.** The history shows which those are. Divide them by what changes
-   together, whatever size that gives. That change moves code and does only what the move needs, such as visibility,
-   so that a reviewer can check that nothing else happened.
+1. **Delete what nothing needs:** code that only its tests call, a case that can no longer happen, an option that
+   always has one value, a second way to do the same thing, support for versions that no one runs. Configuration,
+   scripts, contracts and other repositories can need it too. Ask where you can't see whether they do.
+2. **See each test fail.** Reading a test doesn't show that it can. In the code, make the mistake that the test is
+   for. One that still passes may compare the code with itself, test a stand-in, assert what the compiler
+   guarantees, or pass for another reason than the one in its name. Its expectation has to come from somewhere else,
+   such as the spec or a worked example. Begin with the tests for what would hurt most. Where a test sleeps, have it
+   wait for the event instead.
+3. **Split files where unrelated changes meet,** which the history shows. Divide them by what changes together,
+   whatever size that gives, and change nothing else in that step.
 4. **Make what is written true.** Check each claim in the docs, specs, help texts and comments against what the code
-   does, and run the commands that only build, test or read. Where the two disagree, either can be wrong: a design
-   can describe what is yet to be built, and the code can have a bug, which you report. Delete what repeats the
-   code. Take status and plans out of the pages that are meant to last, and leave changelogs, records of decisions
-   and proposals. If you have the `writing` plugin, write by it.
-5. **Chart what goes through states,** with a state diagram beside the text, and check the diagrams that are there.
-   People build from a diagram whether or not it is called a specification, so each state and each way between two
-   has to be one that the code has, with its cause and who brings it about, and none may be missing. Have someone
-   who didn't draw it, such as a fresh agent, find each in the code and say what they could take wrongly.
-
-Keep each kind of change to a pull request of its own, or to a commit where there is to be one pull request. A bug
-that you find, or something that no test checks, is the user's to weigh: report it, and keep it out of the pass.
-
-At the end, tell the user what went, what you left although it looked wrong and why, and what you found.
+   does. Of the commands in them, run only those that build, test or read. Where the two disagree, either can be
+   wrong: a design can describe what is yet to be built, and the code can have a bug, which you report. Delete what
+   repeats the code. Status and plans belong in changelogs, records of decisions and proposals, and not in the pages
+   that are meant to last.
+5. **Chart what goes through states.** People build from a diagram whether or not it is called a specification, so
+   each state and each way between two has to be one that the code has, with its cause and who brings it about, and
+   none may be missing. Have someone who didn't draw it, such as a fresh agent, find each in the code and say what
+   they could take wrongly.

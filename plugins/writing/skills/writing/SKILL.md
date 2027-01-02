@@ -59,7 +59,7 @@ it. A user often describes a mechanism: find who needed something, and what they
 
 Someone who has just tried it could answer each outcome yes or no, and a no would be the product's fault. Three to
 five outcomes usually cover it, from the first thing the person does to something going wrong. Keep to what the user
-has asked for now, and tell them which outcomes you added.
+has asked for now.
 
 ## A specification
 
@@ -81,6 +81,5 @@ The reader is capable. Say what a good result is and why, and let the specifics 
 wrong, from the user or the history, and keep a specific for that: name the tempting move, what forbids it, and what
 to do in its place. A rule is as narrow as the mistake that it prevents, and agrees with the project's own
 specifications. Give each intent one line, chosen from several that differ in kind, and when you edit, come out
-shorter than you began. Tell the user what you took out, and what an agent no longer sees. Give fresh agents the
-same realistic task with the old version, the new one and none, and compare what they make. When someone corrects a
+shorter than you began. Tell the user what you took out, and what an agent no longer sees. When someone corrects a
 result, find the line that carries that intent, and choose again, or add a line where none does.

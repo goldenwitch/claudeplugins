@@ -9,10 +9,9 @@ A stranger who opens the repository learns what it is for, can try it, and finds
 been public can have been copied, so every item under "Before the repository is public" holds first. The owner
 decides when to publish, and only the owner changes the visibility.
 
-Answer each item yes, no, or couldn't tell, and say what you couldn't read. Work out what it takes to be sure of a
-yes for the repository at hand. Make a fix yourself where the fix can be undone. Ask the owner before you rewrite
-history, change a setting, or push a fix that gives away a weakness. Report your findings to the owner directly and
-not on GitHub, and never repeat a secret.
+Answer each item yes, no, or couldn't tell, and say what you couldn't read. Make a fix yourself where the fix can be
+undone. Ask the owner before you rewrite history, change a setting, or push a fix that gives away a weakness. Report
+your findings to the owner directly and not on GitHub, and never repeat a secret.
 
 `check.sh <clone> <owner/name>`, beside this file, answers what a program can. A yes from the script covers what its
 output names, and the rest of the item is still yours to answer. The script runs nothing that is in the clone.
