@@ -18,6 +18,12 @@
       "source": "./plugins/writing",
       "description": "Write texts that people and agents can rely on, such as READMEs, user journeys, specifications and skills.",
       "category": "productivity"
+    },
+    {
+      "name": "publishing",
+      "source": "./plugins/publishing",
+      "description": "Hold a repository to a short rubric before and after it is made public.",
+      "category": "development"
     }
   ]
 }
